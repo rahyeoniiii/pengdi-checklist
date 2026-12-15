@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해외 전지훈련 체크리스트</title>
+<meta name="claude:search" content="해외 골프 전지훈련을 떠나기 전 준비물을 하나씩 눌러 체크하는 모바일 체크리스트입니다. 출국 서류, 골프 장비, 골프웨어, 생활용품, 전자기기, 추천 아이템, 출발 전 점검까지 7개 묶음으로 나뉘어 있고 진행률이 표시됩니다. 네이비와 노란색 바탕에 펭귄 마스코트 펭디가 안내하는 짐 싸기 체크리스트, 여행 준비물 리스트 형태이며, 맨 아래에 캠프 참가 신청과 오픈채팅 문의 버튼이 있습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--fb:"Noto Sans KR",system-ui,sans-serif;--fh:Jua,"Noto Sans KR",sans-serif;color-scheme:light dark;--navy:#23407e;--deep:light-dark(#1a3163,#0f1c3a);--yel:#ffc21a;--bg:light-dark(#f4f6fb,#0c1428);--card:light-dark(#fff,#16213d);--ink:light-dark(#16203a,#eef1f8);--sub:light-dark(#5b6684,#a9b3cc);--line:light-dark(#e3e7f0,#26335a);--done:light-dark(#9aa3b8,#6b7693)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip;word-break:keep-all}
+h1,h2{font-family:var(--fh);font-weight:400}
+button{font:inherit;cursor:pointer}
+button:focus-visible,label:focus-within{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:light-dark(#d9ecfb,#12264f);color:var(--ink);padding-block:28px 22px;position:relative;overflow:hidden}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;position:relative;z-index:1}
+.hero small{color:light-dark(#8a5a00,var(--yel));font-weight:700;font-size:11px;letter-spacing:.01em}
+.hero h1{color:light-dark(#1a3163,#fff);font-size:clamp(32px,7vw,48px);line-height:1.08;margin:6px 0 10px}
+.hero p{margin:0;color:var(--sub);font-size:15px;max-width:30em}
+.hero img{width:clamp(118px,30vw,270px);display:block;margin-bottom:-6px}
+.prog{position:relative;z-index:1;margin-top:20px;background:light-dark(rgba(255,255,255,.9),rgba(12,20,40,.8));border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.ptop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pnum{font-family:var(--fh);font-weight:400;font-size:30px;line-height:1}
+.pnum b{color:light-dark(var(--navy),var(--yel))}
+.pmsg{font-size:14px;color:var(--sub)}
+.bar{height:14px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--yel);border-radius:99px;transition:width .35s}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div class="hgrid">
+   <div>
+    <small>디딤컴퍼니 · 펭디의 준비물 노트</small>
+    <h1>해외 골프 전지훈련<br>필수 체크리스트</h1>
+    <p>짐을 챙길 때마다 눌러서 체크하세요. 체크한 내용은 이 휴대폰에 그대로 남아요.</p>
+   </div>
+   <img src="img/hero.png" alt="체크리스트를 안내하는 펭디">
+  </div>
+  <div class="prog" aria-live="polite">
+   <div class="ptop"><span class="pnum"><b id="dn">0</b> / <span id="tt">0</span></span><span class="pmsg" id="pm">하나씩 시작해 볼까요?</span></div>
+   <div class="bar"><i id="pb"></i></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.trow{display:flex;gap:8px;align-items:center;padding-block:10px;flex-wrap:wrap}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;color:var(--sub);padding:8px 14px;min-height:40px;border-radius:99px;font-size:14px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.reset{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:99px;padding:8px 14px;min-height:44px;font-size:14px}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.cats a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;white-space:nowrap}
+.cats a.full{background:var(--yel);border-color:var(--yel);color:#1a1a1a}
+.confirm{display:none;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:10px;font-size:14px}
+.confirm.on{display:flex}
+.confirm button{border:0;border-radius:99px;padding:8px 14px;min-height:40px}
+.confirm .yes{background:#d6453d;color:#fff}.confirm .no{background:var(--line);color:var(--ink)}
+</style>
+<nav class="tools" aria-label="보기 설정">
+ <div class="wrap">
+  <div class="trow">
+   <div class="seg" role="group" aria-label="보기">
+    <button id="f-all" aria-pressed="true">전체</button>
+    <button id="f-left" aria-pressed="false">안 챙긴 것만</button>
+    <button id="f-must" aria-pressed="false">필수만</button>
+   </div>
+   <button class="reset" id="rs">처음부터 다시</button>
+  </div>
+  <div class="confirm" id="cf"><span>체크한 내용을 모두 지울까요?</span><button class="yes" id="cy">모두 지우기</button><button class="no" id="cn">취소</button></div>
+  <div class="cats scroll" id="cats"></div>
+ </div>
+</nav>
+
+<style>
+main{padding-block:18px 8px}
+.sec{background:var(--card);border-radius:22px;margin-bottom:16px;overflow:hidden;border:1px solid var(--line)}
+.shead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px 10px}
+.shead img{width:64px;height:66px;object-fit:contain}
+.shead img.wide{width:96px;height:auto;border-radius:10px}
+.shead h2{font-size:24px;line-height:1.15;margin:0}
+.shead p{margin:2px 0 0;color:var(--sub);font-size:14px}
+.cnt{font-family:var(--fh);font-weight:400;font-size:18px;color:var(--sub);white-space:nowrap}
+.cnt.full{color:var(--navy)}
+:root[data-theme=dark] .cnt.full{color:var(--yel)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cnt.full{color:var(--yel)}}
+ul{list-style:none;margin:0;padding:0 8px 4px}
+li label{display:flex;align-items:center;gap:12px;padding:11px 10px;min-height:52px;border-top:1px solid var(--line);cursor:pointer;border-radius:12px}
+li:first-child label{border-top:0}
+li input{appearance:none;width:26px;height:26px;flex:none;border:2px solid #b7c0d6;border-radius:8px;margin:0;display:grid;place-items:center;background:var(--card);transition:background .15s}
+li input:checked{background:var(--navy);border-color:var(--navy)}
+li input:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+li .t{flex:1}
+li input:checked + .t{color:var(--done);text-decoration:line-through}
+.must{flex:none;font-size:12px;font-weight:700;color:#7a5200;background:#ffe9a8;border-radius:6px;padding:2px 7px}
+li.hide{display:none}
+.tip{display:flex;gap:10px;align-items:flex-start;margin:4px 16px 16px;padding:12px 14px;background:light-dark(#fff6da,#2a2a1a);border-radius:14px;font-size:14px}
+.tip b{flex:none;font-family:var(--fh);font-weight:400;color:light-dark(#8a5a00,var(--yel));white-space:nowrap}
+.sec.empty .tip{display:none}
+.none{display:none;padding:6px 18px 16px;color:var(--sub);font-size:14px}
+.sec.empty .none{display:block}
+</style>
+<main class="wrap" id="list"></main>
+
+<style>
+.done{display:none;text-align:center;background:var(--yel);color:#1a1a1a;border-radius:22px;padding:22px 16px;margin:0 auto 16px}
+.done.on{display:block}
+.done img{width:130px}
+.done h2{margin:4px 0 2px;font-size:28px}
+.done p{margin:0;font-size:15px}
+</style>
+<section class="wrap"><div class="done" id="dz" role="status"><img src="img/p8.png" alt="신난 펭디"><h2>준비 완료! 이제 떠날 일만 남았어요</h2><p>따뜻한 필드에서 실력은 한 단계 UP, 추억은 한가득!</p></div></section>
+
+<style>
+.foot{background:var(--deep);color:#fff;margin-top:8px;padding-block:26px}
+.fgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.foot img{width:96px}
+.foot h2{margin:0 0 4px;font-size:24px;color:var(--yel)}
+.foot p{margin:0;color:#d5ddf0;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btns a{flex:1 1 200px;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;text-decoration:none;font-family:var(--fh);font-weight:400;font-size:17px}
+.btns .apply{background:#fff;color:#1a3163}
+.btns .kakao{background:#fee500;color:#191600;border:2px solid #fff3}
+.btns a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.foot .note{margin-top:14px;font-size:13px;color:#9fb0d4}
+</style>
+<footer class="foot">
+ <div class="wrap">
+  <div class="fgrid">
+   <img src="img/p2.png" alt="인사하는 펭디">
+   <div>
+    <h2>동계 골프캠프 참가 신청 및 문의</h2>
+   </div>
+  </div>
+  <div class="btns">
+   <a class="apply" href="https://form.naver.com/preview" target="_blank" rel="noopener">동계 골프캠프 참가 신청하기</a>
+   <a class="kakao" href="https://open.kakao.com/o/sBcAwx0i" target="_blank" rel="noopener">카카오톡 오픈채팅으로 문의하기</a>
+  </div>
+  <p class="note">'필수' 표시는 펭디가 꼭 챙기길 권하는 항목이에요. 입국 규정과 수하물 규정은 방문 국가와 항공사마다 다르니 출발 전 꼭 확인해 주세요.</p>
+ </div>
+</footer>
+
+<script>
+{
+const C=[
+ {k:'docs',n:'출국 준비',d:'해외로 떠나기 위한 필수 서류',img:'p7',ill:'ill-docs.png',tip:'여권 유효기간을 미리 확인하고, 여권 사본·항공권·숙소 정보는 휴대폰에 저장해 두세요.',
+  it:[['여권',1],['항공권 및 예약 확인서',1],['비자 및 입국 관련 서류(해당 시)'],['여행자보험 가입 내역'],['현지 화폐 및 해외 결제 가능 카드',1],['숙소 및 전지훈련 일정표'],['비상 연락처']]},
+ {k:'gear',n:'골프 필수 아이템',d:'매일 이어지는 라운드와 연습 대비',img:'p1',ill:'ill-gear.png',tip:'라운드와 연습이 평소보다 많아요. 골프공과 장갑은 넉넉히, 클럽과 골프화 상태는 미리 점검!',
+  it:[['골프클럽 및 골프백',1],['골프백 항공커버',1],['골프화',1],['골프장갑 및 여분 장갑',1],['골프공',1],['골프티 및 볼마커'],['거리측정기'],['골프 수건'],['그린 보수기']]},
+ {k:'wear',n:'골프웨어',d:'현지 날씨, 일교차와 비까지',img:'p3',ill:'ill-wear.jpg',tip:'현지 날씨와 숙소 세탁 서비스를 확인하고, 상·하의를 미리 코디해 두면 아침이 편해요.',
+  it:[['반팔 및 긴팔 골프웨어',1],['골프 모자 및 썬캡',1],['골프 양말'],['냉감 이너웨어 및 팔토시'],['바람막이'],['우비 및 우산'],['일상복 및 잠옷'],['세탁물 보관 파우치']]},
+ {k:'care',n:'생활용품',d:'좋은 컨디션 유지하기',img:'p6',ill:'ill-care.png',tip:'햇볕 아래 라운드가 길어요. 라운드 중에도 선크림을 덧바르고 물을 충분히 마셔요.',
+  it:[['선크림 및 선스틱',1],['선글라스'],['개인 세면도구'],['개인 복용약',1],['상비약 및 밴드'],['벌레 기피제'],['개인 물병 또는 텀블러'],['보습 및 피부 진정용품']]},
+ {k:'tech',n:'전자기기',d:'연락, 사진, 레슨 기록까지',img:'p-phone',tip:'콘센트·전압 확인! 보조배터리는 꼭 직접 휴대하기',
+  it:[['휴대전화 및 충전기',1],['보조배터리',1],['멀티 어댑터',1],['거리측정기 충전기 및 여분 배터리'],['로밍, 유심 또는 eSIM'],['이어폰'],['스마트워치 및 충전기(사용 시)']]},
+ {k:'plus',n:'펭디 추천 알짜 아이템',d:'없어도 되지만 있으면 편해요',img:'p-stretch',
+  it:[['마사지볼 및 스트레칭 밴드'],['휴대용 수하물 저울'],['압축 파우치 및 정리 파우치'],['지퍼백']]},
+ {k:'final',n:'출발 전 마지막 점검',d:'공항에서 당황하지 않도록',img:'p-suitcase',tip:'골프백과 캐리어에 네임택을 달고, 항공사별 골프백 운송 조건을 꼭 확인하세요.',
+  it:[['항공사 수하물 허용량 확인',1],['골프백 및 캐리어 무게 확인'],['골프클럽 보호 포장 상태 확인'],['기내 및 위탁수하물 구분'],['여권 및 귀중품 별도 보관',1],['공항 집결 시간 및 장소 확인',1],['현지 숙소 및 담당자 연락처 확인']]}
+];
+const KEY='pengdi-golf-checklist-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+let F='all';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('list').innerHTML=C.map(c=>`<section class="sec" id="${c.k}">
+ <div class="shead">${c.ill?`<img class="wide" src="img/${c.ill}" alt="">`:`<img src="img/${c.img}.png" alt="">`}<div><h2>${esc(c.n)}</h2><p>${esc(c.d)}</p></div><span class="cnt" id="n-${c.k}"></span></div>
+ <ul>${c.it.map((t,i)=>`<li data-m="${t[1]?1:0}" id="li-${c.k}-${i}"><label><input type="checkbox" id="${c.k}-${i}"${S[c.k+'-'+i]?' checked':''}><span class="t">${esc(t[0])}</span>${t[1]?'<span class="must">필수</span>':''}</label></li>`).join('')}</ul>
+ <p class="none">이 묶음은 모두 챙겼어요!</p>
+ ${c.tip?`<div class="tip"><b>펭디의 TIP</b><span>${esc(c.tip)}</span></div>`:''}
+</section>`).join('');
+$('cats').innerHTML=C.map(c=>`<a href="#${c.k}" id="cat-${c.k}">${esc(c.n)} <span></span></a>`).join('');
+const total=C.reduce((a,c)=>a+c.it.length,0);$('tt').textContent=total;
+const msgs=[[0,'하나씩 시작해 볼까요?'],[1,'좋아요, 시작이 반이에요!'],[.5,'절반 넘었어요! 조금만 더'],[.8,'거의 다 왔어요!'],[1.01,'모두 챙겼어요!']];
+function render(){
+ let all=0;
+ C.forEach(c=>{
+  let d=0,vis=0;
+  c.it.forEach((t,i)=>{const on=!!S[c.k+'-'+i];if(on)d++;
+   const li=$('li-'+c.k+'-'+i);const h=(F==='left'&&on)||(F==='must'&&!t[1]);li.classList.toggle('hide',h);if(!h)vis++});
+  all+=d;const full=d===c.it.length;
+  const n=$('n-'+c.k);n.textContent=d+' / '+c.it.length;n.classList.toggle('full',full);
+  const a=$('cat-'+c.k);a.querySelector('span').textContent=d+'/'+c.it.length;a.classList.toggle('full',full);
+  const sec=$(c.k);sec.classList.toggle('empty',vis===0);sec.querySelector('.none').textContent=F==='must'?'이 묶음에는 필수 항목이 없어요.':'이 묶음은 모두 챙겼어요!';
+ });
+ $('dn').textContent=all;$('pb').style.width=(all/total*100)+'%';
+ const r=all/total;let m=msgs[0][1];for(const [v,t] of msgs){if((v===1?all>0:r>=v))m=t}
+ if(all===total)m='모두 챙겼어요!';
+ $('pm').textContent=m;$('dz').classList.toggle('on',all===total);
+}
+$('list').addEventListener('change',e=>{const t=e.target;if(t.type!=='checkbox')return;
+ if(t.checked)S[t.id]=1;else delete S[t.id];
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ render()});
+['all','left','must'].forEach(f=>$('f-'+f).addEventListener('click',()=>{F=f;
+ ['all','left','must'].forEach(g=>$('f-'+g).setAttribute('aria-pressed',g===f));render()}));
+$('rs').addEventListener('click',()=>$('cf').classList.add('on'));
+$('cn').addEventListener('click',()=>$('cf').classList.remove('on'));
+$('cy').addEventListener('click',()=>{S={};try{localStorage.removeItem(KEY)}catch(e){}
+ document.querySelectorAll('#list input').forEach(i=>i.checked=false);$('cf').classList.remove('on');render()});
+render();
+}
+</script>
+</body>
+</html>
